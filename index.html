@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>City Arch For Landscape & Decor | تنسيق الحدائق والديكور - السودان</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #eef4e6;
+      color: #1f2e1a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(245, 250, 235, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #80b070;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(145deg, #1f5430, #398554);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo h1::before {
+      content: "🌿 ";
+      color: #2a6e3a;
+    }
+
+    .logo span {
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c4b2a;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #3f9b5e;
+    }
+
+    .lang-switch {
+      background: #2f6b3e;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lang-switch:hover {
+      transform: scale(1.05);
+      background: #1f4e2d;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* أزرار */
+    .btn-primary,
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 800;
+      transition: 0.3s;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: #2a7942;
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #1f5e35;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 2px solid #267a42;
+      color: #1a5832;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: url('profile.jpg') center/cover fixed;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 700px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #fff, #f0ffe0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    /* شبكات */
+    .services-grid,
+    .plants-grid,
+    .why-grid,
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    /* البطاقات */
+    .service-card,
+    .plant-card,
+    .why-card,
+    .project-card {
+      background: rgba(255, 255, 248, 0.95);
+      border-radius: 36px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .service-card:hover,
+    .plant-card:hover,
+    .why-card:hover,
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: white;
+    }
+
+    .service-card i,
+    .plant-card i,
+    .why-card i {
+      font-size: 3rem;
+      color: #2f8546;
+      margin-bottom: 15px;
+    }
+
+    .plant-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: right;
+    }
+
+    .plant-card i {
+      font-size: 2.5rem;
+      margin-bottom: 0;
+      width: 50px;
+    }
+
+    /* المشاريع */
+    .project-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .project-info {
+      padding: 18px;
+      background: #ffffffd9;
+      border-radius: 0 0 36px 36px;
+      font-weight: 700;
+    }
+
+    /* قسم من نحن */
+    .about-3d {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      background: #f6fcee;
+      border-radius: 58px;
+      padding: 36px 32px;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-image img {
+      max-width: 100%;
+      border-radius: 48px;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+      border: 4px solid #fff;
+    }
+
+    /* جهات الاتصال */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+    }
+
+    .contact-info,
+    .contact-form {
+      flex: 1;
+      background: white;
+      border-radius: 48px;
+      padding: 34px 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-detail {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .contact-detail i {
+      font-size: 1.8rem;
+      color: #398a53;
+      width: 40px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px 20px;
+      margin: 12px 0;
+      border-radius: 56px;
+      border: 1px solid #cde0bc;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 48px;
+      display: inline-block;
+      background: linear-gradient(125deg, #1c4d28, #3b8b58);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      right: 0;
+      width: 80px;
+      height: 4px;
+      background: #2a7942;
+      border-radius: 4px;
+    }
+
+    footer {
+      background: #0a2a10;
+      color: #deecd2;
+      padding: 48px 0 24px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #deecd2;
+      text-decoration: none;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      background: #25d366;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 36px;
+      line-height: 64px;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* ========== تحسينات التجاوب (responsive) ========== */
+    @media (max-width: 1024px) {
+      .services-grid,
+      .plants-grid,
+      .why-grid,
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        gap: 15px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .about-3d {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+      }
+
+      .about-image img {
+        max-width: 250px;
+      }
+
+      .contact-info,
+      .contact-form {
+        padding: 25px 20px;
+      }
+
+      .logo h1 {
+        font-size: 1.2rem;
+      }
+
+      .logo span {
+        font-size: 0.7rem;
+      }
+
+      .services-grid,
+      .plants-grid,
+      .why-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .project-img {
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        min-height: 70vh;
+        background-attachment: scroll;
+      }
+
+      .hero-content h1 {
+        font-size: 1.7rem;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+      }
+
+      .service-card,
+      .plant-card,
+      .why-card,
+      .project-card {
+        padding: 20px 15px;
+      }
+
+      .contact-detail {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+<div class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>City Arch For Landscape & Decor<br><span>تنسيق الحدائق والديكور بالسودان</span></h1>
+    </div>
+    <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-key="navHome">الرئيسية</a></li>
+      <li><a href="#about" data-key="navAbout">من نحن</a></li>
+      <li><a href="#services" data-key="navServices">خدماتنا</a></li>
+      <li><a href="#plants" data-key="navPlants">نباتات السودان</a></li>
+      <li><a href="#projects" data-key="navProjects">مشاريعنا</a></li>
+      <li><a href="#whyus" data-key="navWhy">لماذا نحن</a></li>
+      <li><a href="#contact" data-key="navContact">اتصل بنا</a></li>
+      <li><div class="lang-switch" id="langSwitchBtn"><i class="fas fa-globe"></i></div></li>
+    </ul>
+  </div>
+</div>
+
+<section id="home" class="hero">
+  <div class="container hero-content">
+    <h1 data-key="heroTitle">جمال الطبيعة السودانية<br>بأبعاد ثلاثية</h1>
+    <p data-key="heroSub">تصميم حدائق وديكور خارجي يعكس هوية السودان</p>
+    <a href="#contact" class="btn-primary" data-key="heroBtn">استشارة مجانية</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title" data-key="aboutTitle">من نحن</h2>
+    <div class="about-3d">
+      <div class="about-text">
+        <p style="font-size:1.2rem; line-height:1.8" data-key="aboutText"><strong>City Arch For Landscape & Decor</strong> شركة سودانية متخصصة في تنسيق الحدائق والديكور الخارجي. نقدم حلولاً ثلاثية الأبعاد باستخدام نباتات محلية تتحمل مناخ السودان (النخيل، الأكاسيا، السدر). خبرة تزيد عن 10 سنوات في تصميم وتنفيذ المساحات الخضراء بالخرطوم وجميع مدن السودان.</p>
+        <div style="margin-top: 20px; background: #e1f0da; border-radius: 40px; padding: 12px 22px; display: inline-block;">
+          <i class="fas fa-id-card"></i> <span data-key="aboutLicense">السجل التجاري: 7054207274 | ترخيص: 471123616441 – وزارة الزراعة السودانية</span>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="images/profile.jpg" alt="City Arch Profile">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:#f8fdf2; padding: 60px 0;">
+  <div class="container">
+    <h2 class="section-title" data-key="servicesTitle">خدماتنا الاحترافية</h2>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<section id="plants">
+  <div class="container">
+    <h2 class="section-title" data-key="plantsTitle">أشجار ونباتات السودان الأصيلة</h2>
+    <div class="plants-grid" id="plantsGrid"></div>
+  </div>
+</section>
+
+<section id="projects" style="background:#f3f8ec; padding: 60px 0;">
+  <div class="container">
+    <h2 class="section-title" data-key="projectsTitle">معرض المشاريع - حدائق وديكور السودان</h2>
+    <div class="project-grid" id="projectGrid"></div>
+    <!-- تم حذف النص الإضافي بالكامل -->
+  </div>
+</section>
+
+<section id="whyus">
+  <div class="container">
+    <h2 class="section-title" data-key="whyTitle">لماذا City Arch؟</h2>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<section id="contact" style="background:#eef3e2; padding: 60px 0;">
+  <div class="container">
+    <h2 class="section-title" data-key="contactTitle">تواصل مع فريقنا</h2>
+    <div class="contact-flex">
+      <div class="contact-info">
+        <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span><strong data-key="phoneLabel">هاتف:</strong> 00249912417784</span></div>
+        <div class="contact-detail"><i class="fab fa-whatsapp"></i> <span><strong data-key="whatsappLabel">واتساب:</strong> 00249912417784</span></div>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> <span><strong data-key="emailLabel">البريد:</strong> cityarch14@hotmail.com</span></div>
+        <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span><strong data-key="addressLabel">العنوان:</strong> الخرطوم - السودان</span></div>
+        <div class="contact-detail"><i class="fas fa-building"></i> <span><strong data-key="licenseLabel">الترخيص:</strong> 471123616441</span></div>
+      </div>
+      <div class="contact-form">
+        <h3><i class="fas fa-leaf"></i> <span data-key="formTitle">أرسل تفاصيل مشروعك</span></h3>
+        <form id="contactForm">
+          <input type="text" placeholder="الاسم الكامل" data-key-placeholder="namePlace" required>
+          <input type="email" placeholder="البريد الإلكتروني" data-key-placeholder="emailPlace" required>
+          <input type="tel" placeholder="رقم الجوال" data-key-placeholder="phonePlace">
+          <textarea rows="4" placeholder="نوع الخدمة أو استفسارك عن الحدائق والديكور..." data-key-placeholder="msgPlace"></textarea>
+          <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> <span data-key="sendBtn">إرسال الطلب</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="text-align: center;">
+    <p data-key="footerText">© 2025 City Arch For Landscape & Decor - تنسيق الحدائق والديكور بالسودان</p>
+    <p style="margin-top: 10px;"><i class="fas fa-phone"></i> 00249912417784 | <i class="fab fa-whatsapp"></i> 00249912417784 | <i class="fas fa-envelope"></i> mahdi170@icloud.com</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/249912417784?text=مرحباً، أرغب في تصميم حديقة أو ديكور خارجي في السودان" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // ========== بيانات الأشجار ==========
+  const treesDataAr = ["النخيل","الأكاسيا","الطلح","السدر","الهبش","اللبخ","الجهنميات","الكركديه"];
+  const treesDataEn = ["Palms","Acacia","Talh","Sidr","Habash","Ficus","Euphorbia","Hibiscus"];
+  const icons = ["fa-palm-tree","fa-leaf","fa-tree","fa-seedling","fa-feather-alt","fa-fill-drip","fa-cactus","fa-flower"];
+
+  // ========== بيانات الخدمات ==========
+  const servicesDataAr = [
+    { title: "تنسيق حدائق نخيل", desc: "تصاميم بأشجار النخيل المحلية", icon: "fa-tree" },
+    { title: "ديكور خارجي", desc: "فرشات حدائق، جلسات، برجولات", icon: "fa-leaf" },
+    { title: "مقاولات خضراء", desc: "بنية تحتية صديقة للبيئة", icon: "fa-hard-hat" },
+    { title: "تشجير محلي", desc: "سدر، طلح، أكاسيا", icon: "fa-seedling" },
+    { title: "ري ذكي", desc: "أنظمة ري حديثة", icon: "fa-water" },
+    { title: "ديكور واجهات", desc: "تجميل المداخل والمساحات الخارجية", icon: "fa-paint-roller" }
+  ];
+  const servicesDataEn = [
+    { title: "Palm Garden Design", desc: "Designs with local palm trees", icon: "fa-tree" },
+    { title: "Exterior Decor", desc: "Garden furniture, pergolas, seating", icon: "fa-leaf" },
+    { title: "Green Contracting", desc: "Eco-friendly infrastructure", icon: "fa-hard-hat" },
+    { title: "Local Afforestation", desc: "Sidr, Talh, Acacia", icon: "fa-seedling" },
+    { title: "Smart Irrigation", desc: "Modern irrigation systems", icon: "fa-water" },
+    { title: "Facade Decor", desc: "Beautifying entrances and outdoor spaces", icon: "fa-paint-roller" }
+  ];
+
+  // ========== صور المشاريع (المسارات المحلية) ==========
+  const projectImages = [
+    "ChatGPT Image 9 يونيو 2026، 12_35_25 ص.png",
+    "Gemini_Generated_Image_h1vcuuh1vcuuh1vc.png",
+    "WhatsApp Image 2026-06-09 at 12.20.13 AM.jpeg",
+    "WhatsApp Image 2026-06-09 at 12.22.41 AM.jpeg",
+    "WhatsApp Image 2026-06-09 at 12.24.27 AM.jpeg",
+    "WhatsApp Image 2026-06-09 at 12.26.00 AM.jpeg",
+    "WhatsApp Image 2026-06-09 at 12.26.59 AM.jpeg",
+    "WhatsApp Image 2026-06-09 at 12.29.34 AM.jpeg"
+  ];
+  const projectNamesAr = [
+    "الزراعة المائية التجميلية", "حدائق منزلية", "حديقة منزل", "سطح منزل",
+    "تصميم مساحات خارجية", "زراعة وتنسيق الحدائق", "أحواض الزهور والنباتات", "تصميم الممرات"
+  ];
+  const projectNamesEn = [
+    "Hydroponic Beauty", "Home Gardens", "Home Garden", "Rooftop Garden",
+    "Outdoor Spaces Design", "Landscaping", "Flower Beds", "Pathways Design"
+  ];
+
+  // ========== بيانات "لماذا نحن" ==========
+  const whyAr = ["تصميم 3D","خبرة محلية","تنفيذ سريع","فريق متخصص","أسعار شفافة","استدامة"];
+  const whyEn = ["3D Design","Local Expertise","Fast Execution","Specialized Team","Transparent Prices","Sustainability"];
+  const whyDescAr = ["رؤية واقعية للمشروع","فهم مناخ وتضاريس السودان","الالتزام بالجداول الزمنية","مهندسون زراعيون ومصممون","جودة عالية بأسعار منافسة","حلول صديقة للبيئة"];
+  const whyDescEn = ["Realistic visualization","Understanding Sudan's climate","On-time delivery","Agricultural engineers","High quality at competitive rates","Eco-friendly solutions"];
+
+  // ========== الترجمة الكاملة ==========
+  const translations = {
+    ar: {
+      navHome: "الرئيسية", navAbout: "من نحن", navServices: "خدماتنا", navPlants: "نباتات السودان",
+      navProjects: "مشاريعنا", navWhy: "لماذا نحن", navContact: "اتصل بنا",
+      heroTitle: "جمال الطبيعة السودانية<br>بأبعاد ثلاثية", heroSub: "تصميم حدائق وديكور خارجي يعكس هوية السودان",
+      heroBtn: "استشارة مجانية",
+      aboutTitle: "من نحن", aboutText: "<strong>City Arch For Landscape & Decor</strong> شركة سودانية متخصصة في تنسيق الحدائق والديكور الخارجي. نقدم حلولاً ثلاثية الأبعاد باستخدام نباتات محلية تتحمل مناخ السودان (النخيل، الأكاسيا، السدر). خبرة تزيد عن 10 سنوات في تصميم وتنفيذ المساحات الخضراء بالخرطوم وجميع مدن السودان.",
+      aboutLicense: "السجل التجاري: 7054207274 | ترخيص: 471123616441 – وزارة الزراعة السودانية",
+      servicesTitle: "خدماتنا الاحترافية",
+      plantsTitle: "أشجار ونباتات السودان الأصيلة",
+      projectsTitle: "معرض المشاريع - حدائق وديكور السودان",
+      whyTitle: "لماذا City Arch؟",
+      contactTitle: "تواصل مع فريقنا",
+      phoneLabel: "هاتف:", whatsappLabel: "واتساب:", emailLabel: "البريد:", addressLabel: "العنوان:", licenseLabel: "الترخيص:",
+      formTitle: "أرسل تفاصيل مشروعك", sendBtn: "إرسال الطلب",
+      footerText: "© 2025 City Arch For Landscape & Decor - تنسيق الحدائق والديكور بالسودان",
+      namePlace: "الاسم الكامل", emailPlace: "البريد الإلكتروني", phonePlace: "رقم الجوال", msgPlace: "نوع الخدمة أو استفسارك عن الحدائق والديكور..."
+    },
+    en: {
+      navHome: "Home", navAbout: "About", navServices: "Services", navPlants: "Sudan Plants",
+      navProjects: "Projects", navWhy: "Why Us", navContact: "Contact",
+      heroTitle: "Sudanese Nature Beauty<br>in 3D", heroSub: "Landscaping & exterior decor reflecting Sudan's identity",
+      heroBtn: "Free Consultation",
+      aboutTitle: "About Us", aboutText: "<strong>City Arch For Landscape & Decor</strong> is a Sudanese company specialized in landscaping and exterior decor. We provide 3D solutions using local plants that tolerate Sudan's climate (palms, acacia, sidr). Over 10 years of experience in designing and implementing green spaces in Khartoum and all Sudanese cities.",
+      aboutLicense: "CR: 7054207274 | License: 471123616441 – Sudanese Ministry of Agriculture",
+      servicesTitle: "Our Professional Services",
+      plantsTitle: "Authentic Sudanese Trees & Plants",
+      projectsTitle: "Project Gallery - Sudanese Gardens & Decor",
+      whyTitle: "Why City Arch?",
+      contactTitle: "Contact Our Team",
+      phoneLabel: "Phone:", whatsappLabel: "WhatsApp:", emailLabel: "Email:", addressLabel: "Address:", licenseLabel: "License:",
+      formTitle: "Send Your Project Details", sendBtn: "Send Request",
+      footerText: "© 2025 City Arch For Landscape & Decor - Landscaping & Decor in Sudan",
+      namePlace: "Full Name", emailPlace: "Email Address", phonePlace: "Mobile Number", msgPlace: "Service type or inquiry about landscaping & decor..."
+    }
+  };
+
+  let currentLang = localStorage.getItem('lang') || 'ar';
+
+  function renderServices() {
+    const container = document.getElementById('servicesGrid');
+    const data = currentLang === 'ar' ? servicesDataAr : servicesDataEn;
+    container.innerHTML = data.map(s => `
+      <div class="service-card">
+        <i class="fas ${s.icon}"></i>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </div>
+    `).join('');
+  }
+
+  function renderPlants() {
+    const data = currentLang === 'ar' ? treesDataAr : treesDataEn;
+    const container = document.getElementById('plantsGrid');
+    container.innerHTML = data.map((name, i) => `<div class="plant-card"><i class="fas ${icons[i]}"></i><span>${name}</span></div>`).join('');
+  }
+
+  function renderProjects() {
+    const names = currentLang === 'ar' ? projectNamesAr : projectNamesEn;
+    const container = document.getElementById('projectGrid');
+    container.innerHTML = names.map((name, idx) => `
+      <div class="project-card">
+        <div class="project-img" style="background-image: url('${projectImages[idx]}');"></div>
+        <div class="project-info"><i class="fas fa-leaf"></i> <h3>${name}</h3></div>
+      </div>
+    `).join('');
+  }
+
+  function renderWhy() {
+    const titles = currentLang === 'ar' ? whyAr : whyEn;
+    const descs = currentLang === 'ar' ? whyDescAr : whyDescEn;
+    const container = document.getElementById('whyGrid');
+    container.innerHTML = titles.map((t, i) => `<div class="why-card"><i class="fas fa-gem"></i><h3>${t}</h3><p>${descs[i]}</p></div>`).join('');
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const t = translations[lang];
+    // تحديث النصوص الثابتة
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (t[key]) el.innerHTML = t[key];
+    });
+    document.querySelectorAll('[data-key-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-key-placeholder');
+      if (t[key]) el.placeholder = t[key];
+    });
+    // تحديث الأجزاء الديناميكية
+    renderServices();
+    renderPlants();
+    renderProjects();
+    renderWhy();
+  }
+
+  document.getElementById('langSwitchBtn').addEventListener('click', () => {
+    setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  });
+
+  setLanguage(currentLang);
+
+  // القائمة المتنقلة والتمرير السلس
+  const menuIcon = document.getElementById('menuIcon');
+  const navLinks = document.getElementById('navLinks');
+  menuIcon.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert(currentLang === 'ar' ? '🌿 شكراً لتواصلك! فريق City Arch سيرد عليك قريباً.' : '🌿 Thank you! City Arch team will reply soon.');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
